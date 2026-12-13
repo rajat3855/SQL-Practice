@@ -1,0 +1,11 @@
+SELECT STUDENTS.student_id,
+       STUDENTS.student_name,
+       SUBJECTS.subject_name,
+       COUNT(examinations.student_id) AS attended_exams
+FROM STUDENTS 
+CROSS JOIN SUBJECTS 
+LEFT JOIN EXAMINATIONS
+ON students.student_id = examinations.student_id
+AND SUBJECTS.subject_name  = EXAMINATIONS.subject_name 
+GROUP BY STUDENTS.student_id,STUDENTS.student_name,SUBJECTS.subject_name
+ORDER BY STUDENTS.STUDENT_ID, SUBJECTS.SUBJECT_NAME
